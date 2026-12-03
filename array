@@ -1,0 +1,86 @@
+capacity = int(input("Enter array capacity: "))
+
+a = [0] * capacity
+size = 0
+
+
+def insert(pos, val):
+    global size
+
+    if size == capacity or pos < 0 or pos > size:
+        print("Invalid insertion")
+        return
+
+    for i in range(size, pos, -1):
+        a[i] = a[i - 1]
+
+    a[pos] = val
+    size += 1
+
+    print("Inserted successfully")
+
+
+def delete(pos):
+    global size
+
+    if pos < 0 or pos >= size:
+        print("Invalid position")
+        return
+
+    for i in range(pos, size - 1):
+        a[i] = a[i + 1]
+
+    size -= 1
+    a[size] = 0
+
+    print("Deleted successfully")
+
+
+def update(pos, val):
+    if pos < 0 or pos >= size:
+        print("Invalid position")
+        return
+
+    a[pos] = val
+    print("Updated successfully")
+
+
+def traverse():
+    for i in range(size):
+        print("Index", i, ":", a[i])
+
+
+while True:
+    print("\n1. Insert")
+    print("2. Delete")
+    print("3. Update")
+    print("4. Traverse")
+    print("5. Exit")
+
+    ch = int(input("Enter choice: "))
+
+    if ch == 1:
+        p = int(input("Enter position: "))
+        v = int(input("Enter value: "))
+        insert(p, v)
+
+    elif ch == 2:
+        p = int(input("Enter position: "))
+        delete(p)
+
+    elif ch == 3:
+        p = int(input("Enter position: "))
+        v = int(input("Enter new value: "))
+        update(p, v)
+
+    elif ch == 4:
+        traverse()
+
+    elif ch == 5:
+        print("Exiting...")
+        break
+
+    else:
+        print("Invalid choice")
+
+    print("Array:", a[:size])
