@@ -1,0 +1,226 @@
+class Stack:
+    def __init__(self, capacity):
+        self.data = [None] * capacity
+        self.top = -1
+        self.capacity = capacity
+
+    def isEmpty(self):
+        return self.top == -1
+
+    def isFull(self):
+        return self.top == self.capacity - 1
+
+    def push(self, value):
+        if self.isFull():
+            print("Stack Overflow")
+            return False
+
+        self.top += 1
+        self.data[self.top] = value
+        return True
+
+    def pop(self):
+        if self.isEmpty():
+            print("Stack Underflow")
+            return None
+
+        value = self.data[self.top]
+        self.data[self.top] = None
+        self.top -= 1
+        return value
+
+    def peek(self):
+        if self.isEmpty():
+            print("Stack is Empty")
+            return None
+
+        return self.data[self.top]
+
+    def display(self):
+        if self.isEmpty():
+            print("Stack is Empty")
+            return
+
+        print("Stack elements (Top to Bottom):")
+        i = self.top
+
+        while i >= 0:
+            print(self.data[i])
+            i -= 1
+
+
+def parenthesis_matching(expression):
+    count = 0
+
+    for ch in expression:
+        count += 1
+
+    stack = Stack(count if count > 0 else 1)
+
+    for ch in expression:
+
+        if ch == '(' or ch == '[' or ch == '{':
+            stack.push(ch)
+
+        elif ch == ')' or ch == ']' or ch == '}':
+
+            if stack.isEmpty():
+                return False
+
+            top = stack.peek()
+
+            if (ch == ')' and top == '(') or \
+               (ch == ']' and top == '[') or \
+               (ch == '}' and top == '{'):
+
+                stack.pop()
+
+            else:
+                return False
+
+    return stack.isEmpty()
+
+
+def evaluate_postfix(expression):
+    tokens = expression.split()
+    token_count = 0
+
+    for token in tokens:
+        token_count += 1
+
+    stack = Stack(token_count if token_count > 0 else 1)
+
+    for token in tokens:
+
+        if token == '+' or token == '-' or \
+           token == '*' or token == '/':
+
+            if stack.isEmpty():
+                return False, "Insufficient operands"
+
+            b = stack.pop()
+
+            if stack.isEmpty():
+                return False, "Insufficient operands"
+
+            a = stack.pop()
+
+            if token == '+':
+                result = a + b
+
+            elif token == '-':
+                result = a - b
+
+            elif token == '*':
+                result = a * b
+
+            elif token == '/':
+                if b == 0:
+                    return False, "Division by zero"
+                result = a / b
+
+            stack.push(result)
+
+        else:
+            try:
+                value = int(token)
+                stack.push(value)
+
+            except ValueError:
+                return False, "Invalid token: " + token
+
+    if stack.isEmpty():
+        return False, "Invalid postfix expression"
+
+    result = stack.pop()
+
+    if not stack.isEmpty():
+        return False, "Invalid postfix expression"
+
+    return True, result
+
+
+# Main Program
+
+capacity = int(input("Enter stack capacity: "))
+
+if capacity <= 0:
+    print("Capacity must be greater than zero")
+
+else:
+    stack = Stack(capacity)
+
+    while True:
+
+        print("\n----- STACK ADT MENU -----")
+        print("1. Push")
+        print("2. Pop")
+        print("3. Peek")
+        print("4. Check isEmpty")
+        print("5. Check isFull")
+        print("6. Display Stack")
+        print("7. Parenthesis Matching")
+        print("8. Postfix Expression Evaluation")
+        print("9. Exit")
+
+        choice = int(input("Enter your choice: "))
+
+        if choice == 1:
+            value = int(input("Enter element to push: "))
+
+            if stack.push(value):
+                print("Element pushed successfully")
+
+        elif choice == 2:
+            value = stack.pop()
+
+            if value is not None:
+                print("Popped element:", value)
+
+        elif choice == 3:
+            value = stack.peek()
+
+            if value is not None:
+                print("Top element:", value)
+
+        elif choice == 4:
+            if stack.isEmpty():
+                print("Stack is Empty")
+            else:
+                print("Stack is Not Empty")
+
+        elif choice == 5:
+            if stack.isFull():
+                print("Stack is Full")
+            else:
+                print("Stack is Not Full")
+
+        elif choice == 6:
+            stack.display()
+
+        elif choice == 7:
+            expression = input("Enter expression: ")
+
+            if parenthesis_matching(expression):
+                print("Parentheses are Balanced")
+            else:
+                print("Parentheses are Not Balanced")
+
+        elif choice == 8:
+            expression = input(
+                "Enter postfix expression (space separated): "
+            )
+
+            valid, result = evaluate_postfix(expression)
+
+            if valid:
+                print("Postfix Evaluation Result:", result)
+            else:
+                print("Error:", result)
+
+        elif choice == 9:
+            print("Exiting Program...")
+            break
+
+        else:
+            print("Invalid Choice")
